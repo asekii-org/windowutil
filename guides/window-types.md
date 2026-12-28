@@ -1,3 +1,9 @@
+---
+title: Window types
+description: Open toplevels, dialogs, popups, layer surfaces, subsurfaces and lock screens.
+tags: [windows, popup, layer-shell, lock-screen]
+---
+
 # Window types
 
 Every window is a `WindowUtil::Window`. The role passed to `App#window` decides what kind it is; drawing, styling and input work the same for all.

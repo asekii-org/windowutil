@@ -1,3 +1,9 @@
+---
+title: Getting started
+description: Install the shard, open a first window, and run the event loop.
+tags: [installation, window, event-loop]
+---
+
 # Getting started
 
 ## Install

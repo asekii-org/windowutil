@@ -1,3 +1,9 @@
+---
+title: Clipboard and drag-and-drop
+description: Copy and paste in several formats, receive drops, and start drags.
+tags: [clipboard, drag-and-drop]
+---
+
 # Clipboard and drag-and-drop
 
 ## Copy and paste

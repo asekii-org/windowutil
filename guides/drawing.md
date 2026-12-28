@@ -1,3 +1,9 @@
+---
+title: Drawing
+description: Style a window, draw into its canvas, redraw parts of it, and handle scale.
+tags: [drawing, style, canvas, scale, egl, vulkan]
+---
+
 # Drawing
 
 ## Style

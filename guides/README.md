@@ -1,3 +1,9 @@
+---
+title: Guides
+description: What each guide covers, and the alias their examples assume.
+tags: [overview]
+---
+
 # Guides
 
 | Guide                                                | Covers                                                    |
