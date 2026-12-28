@@ -1,3 +1,9 @@
+---
+title: Input
+description: Handle the keyboard, pointer, touch, gestures, tablets and input methods.
+tags: [input, keyboard, pointer, touch, tablet]
+---
+
 # Input
 
 All input reaches the window it belongs to through one handler:

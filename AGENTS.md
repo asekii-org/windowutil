@@ -33,6 +33,7 @@ dependencies:
 - Write names of the `wayland` shard as `Wayland::X`. `Window` defines its own `Event`, `Lock`, `Output`, `Seat`, `Region` and `Transfer`, and Crystal does not check methods nobody calls.
 - Protocol bindings and connection code belong in `wayland`, not here.
 - When behavior changes, update the README and the matching guide.
+- Every guide starts with front matter: `title`, `description` and `tags`.
 
 ## Checks
 
