@@ -175,7 +175,7 @@ describe "WindowUtil::Window::App#watch" do
 
   it "refuses a bad descriptor and a missing direction" do
     with_app do |app, _|
-      expect_raises(Wayland::IOError) { app.watch(-1) { |_| } }
+      expect_raises(WindowUtil::Wayland::IOError) { app.watch(-1) { |_| } }
       with_pipe do |reader, _|
         expect_raises(ArgumentError) { app.watch(reader.fd, Ready::Hangup) { |_| } }
       end
@@ -284,7 +284,7 @@ describe "WindowUtil::Window::App#step" do
           app.unwatch(reader.fd)
           begin
             app.step
-          rescue error : Wayland::Error
+          rescue error : WindowUtil::Wayland::Error
             message = error.message
           end
         end

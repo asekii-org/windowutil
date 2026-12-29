@@ -2,8 +2,8 @@
 
 Wayland windows for Crystal: toplevels, popups, layer surfaces and session
 locks with software drawing, keyboard, pointer, touch and tablet input,
-clipboard and drag-and-drop. Built on the
-[wayland](https://gitlab.com/shpeckman/wayland) shard.
+clipboard and drag-and-drop. It has no shard dependencies: the Wayland client
+runtime and protocol bindings are included, as `WindowUtil::Wayland`.
 
 The [guides](guides/README.md) cover windows, drawing, input and the clipboard
 step by step.
@@ -14,7 +14,7 @@ step by step.
 dependencies:
   windowutil:
     github: asekii-org/windowutil
-    version: "~> 0.1"
+    version: "~> 0.2"
 ```
 
 `libwayland-client.so.0` is required when the program runs, `libxkbcommon.so.0`
@@ -185,3 +185,9 @@ make spec
 ```
 
 The specs run against a mock compositor, so they need no running Wayland session.
+
+## License
+
+MIT. The bindings in `src/windowutil/wayland/protocol` are generated from
+protocol files with their own notices, one of them LGPL-2.1-or-later (KDE blur):
+see [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).

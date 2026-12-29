@@ -1,6 +1,6 @@
 # windowutil for agents
 
-Wayland windows, drawing, input and clipboard for Crystal, on top of the `wayland` shard.
+Wayland windows, drawing, input and clipboard for Crystal, with its own copy of the `wayland` shard.
 
 ## Install and require
 
@@ -8,11 +8,11 @@ Wayland windows, drawing, input and clipboard for Crystal, on top of the `waylan
 dependencies:
   windowutil:
     github: asekii-org/windowutil
-    version: "~> 0.1"
+    version: "~> 0.2"
 ```
 
-- `require "windowutil"` loads everything, including `wayland`.
-- Every type is nested in `WindowUtil::Window`.
+- `require "windowutil"` loads everything, including `WindowUtil::Wayland`, the protocol layer. fenestra uses it too.
+- Every other type is nested in `WindowUtil::Window`.
 - libxkbcommon and libwayland-cursor are found at runtime; only libwayland-client is required.
 
 ## Layout
@@ -30,8 +30,8 @@ dependencies:
 
 ## Rules
 
-- Write names of the `wayland` shard as `Wayland::X`. `Window` defines its own `Event`, `Lock`, `Output`, `Seat`, `Region` and `Transfer`, and Crystal does not check methods nobody calls.
-- Protocol bindings and connection code belong in `wayland`, not here.
+- Write names of the protocol layer as `Wayland::X` (`WindowUtil::Wayland::X` in specs). `Window` defines its own `Event`, `Lock`, `Output`, `Seat`, `Region` and `Transfer`, and Crystal does not check methods nobody calls.
+- `src/windowutil/wayland.cr`, `src/windowutil/wayland/`, `THIRD_PARTY_NOTICES` and `LICENSES/` are written by `tools/vendor.cr` of the [wayland](https://gitlab.com/shpeckman/wayland) repository from `wayland.yml`. Never edit them: fix the runtime there, or add an interface to `wayland.yml`, then run `crystal run tools/vendor.cr -- PATH/TO/windowutil/wayland.yml` in that repository.
 - When behavior changes, update the README and the matching guide.
 - Every guide starts with front matter: `title`, `description` and `tags`.
 
@@ -42,7 +42,5 @@ make spec
 make check
 make docs
 ```
-
-`shard.override.yml` (not in git) can point `wayland` at a local checkout.
 
 The code was split from `wayland` 0.9, where it was `Wayland::Window`.

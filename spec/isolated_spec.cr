@@ -27,8 +27,8 @@ private def read_blocking(pipe : IO::FileDescriptor, limit : Time::Span) : Strin
   loop do
     left = (deadline - Time.instant).total_milliseconds.to_i
     return if left <= 0
-    poll = LibC::WaylandPollFd.new(fd: pipe.fd, events: 1_i16)
-    next unless LibC.poll(pointerof(poll), 1, left) > 0
+    poll = WindowUtil::Wayland::LibPoll::PollFd.new(fd: pipe.fd, events: 1_i16)
+    next unless WindowUtil::Wayland::LibPoll.poll(pointerof(poll), 1, left) > 0
     count = LibC.read(pipe.fd, buffer, buffer.size)
     return bytes.to_s if count == 0
     bytes.write(buffer[0, count]) if count > 0
@@ -62,7 +62,7 @@ end
 
 # Holds up every fiber of this thread.
 private def block_thread(milliseconds : Int32) : Nil
-  LibC.poll(Pointer(LibC::WaylandPollFd).null, 0, milliseconds)
+  WindowUtil::Wayland::LibPoll.poll(Pointer(WindowUtil::Wayland::LibPoll::PollFd).null, 0, milliseconds)
 end
 
 describe "an app in an isolated execution context" do

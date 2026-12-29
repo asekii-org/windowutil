@@ -14,7 +14,7 @@ Add the shard to `shard.yml` and run `shards install`:
 dependencies:
   windowutil:
     github: asekii-org/windowutil
-    version: "~> 0.1"
+    version: "~> 0.2"
 ```
 
 You need Crystal 1.22.3 or newer. Two libraries are loaded when the program runs, not when it is linked:

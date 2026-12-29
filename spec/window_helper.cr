@@ -3,7 +3,7 @@ require "../src/windowutil"
 
 def with_app(globals = MockCompositor::CORE.merge(MockCompositor::SCALING), &)
   mock = MockCompositor.new(globals)
-  app = WindowUtil::Window::App.new(Wayland::Connection.from_socket(mock.client))
+  app = WindowUtil::Window::App.new(WindowUtil::Wayland::Connection.from_socket(mock.client))
   begin
     yield app, mock
   ensure

@@ -24,5 +24,6 @@ alias Window = WindowUtil::Window
 
 `app` is a `Window::App` and `window` is a `Window`.
 
-For the Wayland protocol itself, see the guides of the
-[wayland](https://gitlab.com/shpeckman/wayland) shard.
+The Wayland protocol itself is under `WindowUtil::Wayland`, a copy of the
+[wayland](https://gitlab.com/shpeckman/wayland) shard; its guides apply to the
+copy too.

@@ -282,7 +282,7 @@ describe WindowUtil::Window::Role::Layer do
       output = rig.app.outputs.first
       rig.mock.withdraw(output.global)
       rig.mock.wait_until("the output to go") { !output.connected? }
-      expect_raises(Wayland::Error, "output is disconnected") { rig.open(Role::Layer.new(output: output)) }
+      expect_raises(WindowUtil::Wayland::Error, "output is disconnected") { rig.open(Role::Layer.new(output: output)) }
     end
   end
 end
@@ -554,15 +554,15 @@ describe WindowUtil::Window::Lock do
       first, second = rig.app.outputs
       window = lock.cover(first)
       rig.mock.wait(LOCK_SURFACE).args[2].should eq(output_id)
-      expect_raises(Wayland::Error, "already has a lock window") { lock.cover(first) }
+      expect_raises(WindowUtil::Wayland::Error, "already has a lock window") { lock.cover(first) }
       window.close
       lock.cover(first).closed?.should be_false
 
       rig.mock.withdraw(90_u32)
       rig.mock.wait_until("the output to go") { !second.connected? }
-      expect_raises(Wayland::Error, "output is disconnected") { lock.cover(second) }
+      expect_raises(WindowUtil::Wayland::Error, "output is disconnected") { lock.cover(second) }
       lock.unlock
-      expect_raises(Wayland::Error, "session lock is over") { lock.cover(first) }
+      expect_raises(WindowUtil::Wayland::Error, "session lock is over") { lock.cover(first) }
     end
   end
 
@@ -659,7 +659,7 @@ describe WindowUtil::Window::Lock do
         first.send(nil)
       end
       Fiber.yield
-      expect_raises(Wayland::Error, "app is closed") { rig.app.window }
+      expect_raises(WindowUtil::Wayland::Error, "app is closed") { rig.app.window }
       spawn do
         sleep 50.milliseconds
         rig.mock.send(id, 0)
@@ -677,7 +677,7 @@ describe WindowUtil::Window::Lock do
     with_rig(POINTER, LOCKING) do |rig|
       windows = [] of WindowUtil::Window
       rig.app.lock(Style.new) { |window, _| windows << window }
-      expect_raises(Wayland::Error) { rig.app.lock(Style.new) { } }
+      expect_raises(WindowUtil::Wayland::Error) { rig.app.lock(Style.new) { } }
       expect_raises(WindowUtil::Window::InvalidParent, "a popup cannot open from a lock screen") do
         rig.open(Role::Popup.tooltip(windows[0], Placement.at(1, 1)))
       end
@@ -707,7 +707,7 @@ describe WindowUtil::Window::Output do
       output = rig.app.outputs.first
       rig.mock.withdraw(output.global)
       rig.mock.wait_until("the output to go") { !output.connected? }
-      expect_raises(Wayland::Error, "output is disconnected") { rig.windows[0].fullscreen = output }
+      expect_raises(WindowUtil::Wayland::Error, "output is disconnected") { rig.windows[0].fullscreen = output }
       rig.mock.names.should_not contain("xdg_toplevel.set_fullscreen")
     end
   end

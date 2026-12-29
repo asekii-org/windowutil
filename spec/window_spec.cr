@@ -56,7 +56,7 @@ end
 describe WindowUtil::Window::App do
   it "names the missing protocol" do
     mock = MockCompositor.new({"wl_compositor" => 6_u32, "wl_shm" => 1_u32})
-    connection = Wayland::Connection.from_socket(mock.client)
+    connection = WindowUtil::Wayland::Connection.from_socket(mock.client)
     error = expect_raises(WindowUtil::Window::MissingProtocol) { WindowUtil::Window::App.new(connection) }
     error.interface_name.should eq("xdg_wm_base")
   ensure
@@ -209,10 +209,10 @@ describe WindowUtil::Window do
       released = 0
       pool_fd = LibC.memfd_create("spec", 1_u32)
       LibC.ftruncate(pool_fd, 400 * 300 * 4)
-      pool = app.shm.create_pool(pool_fd, 400 * 300 * 4, Wayland::NoopData.new)
-      format = Wayland::Protocol::WlShm::Format::Argb8888
+      pool = app.shm.create_pool(pool_fd, 400 * 300 * 4, WindowUtil::Wayland::NoopData.new)
+      format = WindowUtil::Wayland::Protocol::WlShm::Format::Argb8888
       buffer = pool.create_buffer(0, 400, 300, 1600, format, app.handle) do |_, _, event|
-        released += 1 if event.is_a?(Wayland::Protocol::WlBuffer::Event::Release)
+        released += 1 if event.is_a?(WindowUtil::Wayland::Protocol::WlBuffer::Event::Release)
       end
       LibC.close(pool_fd)
       window = app.window(size: {400, 300})
@@ -541,7 +541,7 @@ describe WindowUtil::Window do
       done = run_app(app)
       mock.wait("wl_surface.commit")
       mock.close
-      expect_raises(Wayland::Error) { finish_app(done) }
+      expect_raises(WindowUtil::Wayland::Error) { finish_app(done) }
     end
   end
 end
