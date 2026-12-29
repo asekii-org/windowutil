@@ -12,11 +12,6 @@ crystal: ">= 1.22.3"
 
 license: MIT
 
-dependencies:
-  wayland:
-    gitlab: shpeckman/wayland
-    version: ">= 0.9.1, < 0.11"
-
 libraries:
   wayland-client: ">= 1.22"
   wayland-cursor: ">= 1.22"

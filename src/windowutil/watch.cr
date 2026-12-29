@@ -55,7 +55,7 @@ module WindowUtil
       end
 
       # Adds what the watches wait for to *polls*.
-      def collect(polls : Array(LibC::WaylandPollFd)) : Nil
+      def collect(polls : Array(Wayland::LibPoll::PollFd)) : Nil
         @entries.each_value { |watch| polls << watch.request }
       end
     end
@@ -89,14 +89,14 @@ module WindowUtil
         end
       end
 
-      def request : LibC::WaylandPollFd
-        LibC::WaylandPollFd.new(fd: @io.fd, events: @events)
+      def request : Wayland::LibPoll::PollFd
+        Wayland::LibPoll::PollFd.new(fd: @io.fd, events: @events)
       end
 
       def poll : Ready
         poll = request
         ready = Ready::None
-        return ready unless LibC.poll(pointerof(poll), 1, 0) > 0
+        return ready unless Wayland::LibPoll.poll(pointerof(poll), 1, 0) > 0
         ready |= Ready::Read if poll.revents.bits_set?(POLLIN)
         ready |= Ready::Write if poll.revents.bits_set?(POLLOUT)
         ready |= Ready::Hangup if poll.revents & POLLHANGUP != 0

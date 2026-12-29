@@ -211,7 +211,7 @@ end
 describe WindowUtil::Window::App do
   it "leaves tablets alone when asked to" do
     mock = MockCompositor.new(MockCompositor::CORE.merge(EXTRAS))
-    app = WindowUtil::Window::App.new(Wayland::Connection.from_socket(mock.client), tablets: false)
+    app = WindowUtil::Window::App.new(WindowUtil::Wayland::Connection.from_socket(mock.client), tablets: false)
     begin
       app.tablets.should be_nil
     ensure

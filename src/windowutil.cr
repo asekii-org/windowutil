@@ -1,4 +1,4 @@
-require "wayland"
+require "./windowutil/wayland"
 require "./windowutil/color"
 require "./windowutil/shape"
 require "./windowutil/region"

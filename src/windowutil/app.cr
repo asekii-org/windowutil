@@ -725,11 +725,11 @@ module WindowUtil
       end
 
       private def readable? : Bool
-        poll = LibC::WaylandPollFd.new
+        poll = Wayland::LibPoll::PollFd.new
         poll.fd = @socket.fd
         poll.events = 1_i16 # POLLIN
         # Errors and hangups count too; reading then reports them.
-        LibC.poll(pointerof(poll), 1, 0) > 0
+        Wayland::LibPoll.poll(pointerof(poll), 1, 0) > 0
       end
 
       private def read(guard : Wayland::ReadEventsGuard) : Nil
@@ -800,14 +800,14 @@ module WindowUtil
           return
         else
         end
-        polls = [@socket.fd, reader.fd].map { |fd| LibC::WaylandPollFd.new(fd: fd, events: 1_i16) }
+        polls = [@socket.fd, reader.fd].map { |fd| Wayland::LibPoll::PollFd.new(fd: fd, events: 1_i16) }
         @watches.try(&.collect(polls))
         wait = -1
         if deadline
           left = (deadline - App.now).total_milliseconds.ceil
           wait = left.clamp(0, Int32::MAX).to_i
         end
-        LibC.poll(polls.to_unsafe, polls.size, wait)
+        Wayland::LibPoll.poll(polls.to_unsafe, polls.size, wait)
         bytes = uninitialized UInt8[64]
         while LibC.read(reader.fd, bytes, bytes.size) == bytes.size
         end
